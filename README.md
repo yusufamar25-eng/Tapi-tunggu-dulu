@@ -13,7 +13,7 @@ Satu topik menjadi satu video animasi vertikal 1080 x 1920, siap diunggah ke You
 2. Buka tab **Actions > Buat video > Run workflow**. Isi topik atau kosongkan.
 3. Setelah selesai, unduh hasilnya di bagian **Artifacts**. Berkas tersimpan 7 hari.
 
-Mulailah dengan mencentang pratinjau tanpa suara, supaya kredit ElevenLabs tidak terpakai saat mencoba.
+Mulailah dengan mode **Pratinjau tanpa suara**, supaya kredit ElevenLabs tidak terpakai saat mencoba. Mode **Tes tanpa API key** hanya memutar contoh bawaan.
 
 ## Menjalankan di komputer
 

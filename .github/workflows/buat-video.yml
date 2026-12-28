@@ -5,10 +5,14 @@ on:
       topik:
         description: Topik (kosongkan untuk mengambil dari topik.txt)
         required: false
-      tanpa_suara:
-        description: Pratinjau tanpa memakai kredit ElevenLabs
-        type: boolean
-        default: false
+      mode:
+        description: Jenis video
+        type: choice
+        default: Video lengkap
+        options:
+          - Video lengkap
+          - Pratinjau tanpa suara
+          - Tes tanpa API key
 permissions:
   contents: write
 concurrency: buat-video
@@ -30,11 +34,14 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || 'cqGEXxpA1reiWhAP0cSU' }} # Yusuf
           TOPIK: ${{ inputs.topik }}
-          BISU: ${{ inputs.tanpa_suara }}
+          MODE: ${{ inputs.mode }}
         run: |
           args=()
           if [ -n "$TOPIK" ]; then args+=("$TOPIK"); fi
-          if [ "$BISU" = "true" ]; then args+=(--tanpa-suara); fi
+          case "$MODE" in
+            "Pratinjau tanpa suara") args+=(--tanpa-suara) ;;
+            "Tes tanpa API key") args=(--contoh) ;;
+          esac
           node buat-video.mjs "${args[@]}"
       - uses: actions/upload-artifact@v7
         if: always()
