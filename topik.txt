@@ -1,0 +1,5 @@
+# Satu topik per baris. Diambil dari atas, yang sudah dibuat dilewati.
+# Kalau semua sudah terpakai, Claude memilih topik sendiri.
+gimana kalau bumi tiba-tiba berhenti berputar
+gimana kalau manusia mengecil sebesar semut
+gimana kalau manusia bisa bernapas di dalam air
