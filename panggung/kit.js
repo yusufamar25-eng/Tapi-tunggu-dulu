@@ -178,5 +178,12 @@ const tungguDulu = (t, tokoh = {}) => { const p = pegas(t / .55), q = pegas((t -
   di(845, 905, campur(.4, 1.5, p), 6, () => { const j = q0 => { for (const [a, b, l] of [[-54, -40, 78], [-18, -58, 98], [20, -58, 96], [56, -42, 78]]) q0.roundRect(a - 17, b - l, 34, l + 40, 17); }; for (const f of [q0 => { j(q0); }]) { g.strokeStyle = TINTA; g.lineWidth = 20; jalur(f); g.stroke(); g.fillStyle = tokoh.kulit || '#c98a5b'; g.fill(); } bentuk(tokoh.kulit || '#c98a5b', q0 => { q0.moveTo(-74, -50); q0.lineTo(74, -50); q0.quadraticCurveTo(82, 74, 0, 82); q0.quadraticCurveTo(-74, 80, -112, 10); q0.quadraticCurveTo(-140, -34, -112, -44); q0.quadraticCurveTo(-92, -46, -74, -14); q0.closePath(); }, { garis: 10 }); g.fillStyle = tokoh.kulit || '#c98a5b'; g.fillRect(-66, -64, 132, 34); });
   judul('TAPI', 380, 300, 220, { p, putar: -5 }); judul('TUNGGU DULU!', W / 2, 510, 190, { p: q, putar: -5, warna: '#ffffff', tepi: '#d8322f' }); g.restore(); };
 
-window.k = { W, H, g, TINTA, jepit, campur, halus, keluar, masuk, pegas, maju, acak, goyang, warna, gelap, terang, di, bentuk, elips, kotak, poli, garis, kamera, guncang, langit, bintang, matahari, awan, tanah, bukit, rumput, rumah, gedung, pohon, laut, air, ikan, perahu, wajah, orang, kucing, benda, bumi, lengan, bulan, judul, label, balon, panah, ukur, garisCepat, sinar, ledak, tungguDulu };
+/* ---------- gambar jadi (gaya anime) ---------- */
+const gbr = {}, ambil = n => { if (!gbr[n]) throw Error('gambar belum dimuat lewat aset([...]): ' + n); return gbr[n]; };
+// (x, y) = pojok kiri atas pada skala 1, seperti letaknya di gambar asli. Putaran dan skala berporos di tengah gambar.
+const foto = (n, x, y, o = {}) => { const m = ambil(n), w = o.w || m.width, h = w * m.height / m.width; g.save(); g.globalAlpha *= o.alfa ?? 1; g.translate(x + w / 2, y + h / 2); if (o.putar) g.rotate(o.putar * RAD); if (o.skala) g.scale(o.skala, o.skala); if (o.cermin) g.scale(-1, 1); g.drawImage(m, -w / 2, -h / 2, w, h); g.restore(); };
+// gambar yang bergoyang: geser(v) memberi geseran mendatar untuk baris v (0 atas, 1 bawah)
+const kibas = (n, x, y, geser, pita = 5) => { const m = ambil(n), h = m.height, w = m.width; for (let i = 0; i < h; i += pita) { const t = Math.min(pita, h - i); g.drawImage(m, 0, i, w, t, x + geser(i / h), y + i, w, t + .8); } };
+
+window.k = { gbr, foto, kibas, W, H, g, TINTA, jepit, campur, halus, keluar, masuk, pegas, maju, acak, goyang, warna, gelap, terang, di, bentuk, elips, kotak, poli, garis, kamera, guncang, langit, bintang, matahari, awan, tanah, bukit, rumput, rumah, gedung, pohon, laut, air, ikan, perahu, wajah, orang, kucing, benda, bumi, lengan, bulan, judul, label, balon, panah, ukur, garisCepat, sinar, ledak, tungguDulu };
 })();

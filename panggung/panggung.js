@@ -4,11 +4,13 @@ const { g, W, H, TINTA, pegas, keluar, halus, jepit } = k;
 const bersih = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
 let D, S = [], TK = [];
 window.adegan = daftar => { S = daftar; };
+let A = []; window.aset = daftar => { A = daftar; }; // gambar di folder yang sama dengan adegan.js
 
 window.siapkan = async data => {
-  D = data; S = [];
+  D = data; S = []; A = [];
   await Promise.all([document.fonts.load('800 90px "Baloo 2"'), document.fonts.load('90px "Lilita One"')]);
   await new Promise((ok, gagal) => { let e0; const h = e => { e0 = e.message; }; addEventListener('error', h); const s = document.createElement('script'); s.src = '/kerja/adegan.js?' + Math.random(); s.onload = () => { removeEventListener('error', h); e0 ? gagal(Error(e0)) : ok(); }; s.onerror = () => gagal(Error('adegan.js tidak bisa dimuat')); document.body.append(s); });
+  await Promise.all(A.map(async n => { const m = new Image(); m.src = '/kerja/' + n; try { await m.decode(); } catch { throw Error('gambar tidak bisa dimuat: ' + n); } k.gbr[n.replace(/\.\w+$/, '')] = m; }));
   if (!Array.isArray(S) || !S.length) throw Error('adegan.js harus memanggil adegan([...]) dengan minimal satu adegan');
   const n = D.kalimat.length, pakai = S.flatMap(s => s.kalimat || []);
   if (pakai.join() !== [...Array(n).keys()].join()) throw Error(`kalimat harus terpakai berurutan 0..${n - 1}, tanpa lewat atau dobel. Sekarang: [${pakai}]`);

@@ -45,3 +45,6 @@ Aksi utama di x 60..1020, y 200..1380. Takarir digambar otomatis di y 1430..1550
 ## Teks dan tanda
 `judul(teks,x,y,ukuran,{warna,tepi,putar,p})` huruf besar bertepi tebal. `label(teks,x,y,{ukuran,latar,warna,putar,p})`. `balon(teks,x,y,{ukuran,latar,ekor:'kiri'|'kanan',p})`. `panah(x1,y1,x2,y2,warna,tebal)`. `ukur(x,y1,y2,teks)` garis ukur. `garisCepat(t,arah)`. `ledak(x,y,p,warna,r)` percikan, p 0..1.
 `tungguDulu(a.t, tokoh)`: adegan khas channel, satu layar penuh. Pakai persis di kalimat "Eh, tapi tunggu dulu." dengan `musik: 'diam'` dan `bunyi: [['gores', 0]]`.
+
+## Gambar jadi (gaya anime)
+Taruh PNG/JPG di folder yang sama dengan adegan.js, lalu panggil `aset(['langit.jpg', 'tokoh.png'])` di baris pertama. `foto(nama, x, y, {w, putar, skala, alfa, cermin})` menggambar gambar utuh. `kibas(nama, x, y, v => geseran)` menggambar per baris supaya rambut atau baju bergoyang; v = 0 di atas, 1 di bawah. Wajah jangan ikut bergeser. Pisahkan gambar menjadi lapisan (langit, latar, tokoh, benda) dan beri kecepatan kamera berbeda supaya terasa dalam.
