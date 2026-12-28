@@ -9,3 +9,7 @@ Dikerjakan oleh tugas terjadwal Claude, tanpa API key. GitHub membuat suara dan 
 5. Jalankan `npm ci` lalu `node periksa-antrean.mjs antrean/<folder>`. Perbaiki sampai LOLOS.
 6. Lihat `hasil/periksa.jpg`. Perbaiki wajah yang tertutup, tokoh yang terpotong, layar kosong, dan gambar yang tidak cocok dengan kalimatnya. Cukup satu putaran perbaikan, supaya hemat.
 7. Commit hanya folder antrean yang baru, lalu push ke `main`. Jangan mengubah berkas lain.
+8. Tunggu workflow **Rekam antrean** selesai (biasanya 2 menit). Kalau gagal karena adegannya, perbaiki dan push sekali lagi. Kalau gagal karena kunci atau kredit ElevenLabs, jangan mencoba lagi; laporkan saja.
+9. Laporkan singkat: judul, tautan Releases, dan klaim sains yang perlu dibaca ulang sebelum diunggah.
+
+Hemat jatah: jangan menjelajah berkas lain, jangan membuat versi alternatif, dan jangan merender video penuh sendiri.
