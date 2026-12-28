@@ -1,0 +1,44 @@
+{
+  "topik": "gimana kalau bumi tiba-tiba berhenti berputar",
+  "judul": "Bumi Berhenti Berputar",
+  "musik": "santai",
+  "kalimat": [
+    "Bayangin, kamu lagi ngopi, terus Bumi berhenti berputar.",
+    "Siangnya jadi setengah tahun. Jemuran pasti kering, anak-anak main terus!",
+    "Eh, tapi tunggu dulu.",
+    "Tanah yang kamu injak itu ngebut ke timur, seribu enam ratus kilometer per jam.",
+    "Buminya ngerem. Kamunya nggak.",
+    "Kamu, kopimu, dan gerobak bakso meluncur bareng, lebih cepat dari pesawat.",
+    "Udara ikut ngebut, jadi angin yang lebih cepat dari suara.",
+    "Laut nyusul di belakang.",
+    "Habis itu malamnya datang. Setengah tahun juga.",
+    "Jadi, kalau hidupmu terasa muter di situ-situ aja, nggak apa-apa.",
+    "Justru karena Bumi muter terus, kopimu masih di meja.",
+    "Kamu pilih siang terus, atau malam terus? Tulis di komentar!"
+  ],
+  "bicara": [
+    "[curious] [mischievously] Bayangin... kamu lagi ngopi, terus Bumi BERHENTI berputar. [short pause]",
+    "[excited] Siangnya jadi setengah tahun. [playful] Jemuran pasti kering, anak-anak main terus! [laughs] [pause]",
+    "[suspicious] Eh... tapi tunggu dulu. [pause]",
+    "[whispers] Tanah yang kamu injak itu [excited] NGEBUT ke timur, seribu enam ratus kilometer per jam!",
+    "[dramatically] Buminya ngerem. [short pause] [nervous] Kamunya... nggak.",
+    "[panicked] Kamu, kopimu, dan gerobak BAKSO meluncur bareng, lebih cepat dari pesawat!",
+    "[breathless] Udara ikut ngebut, jadi angin yang lebih cepat dari SUARA.",
+    "[scared] Laut... nyusul di belakang. [short pause]",
+    "[slowly] [softly] Habis itu malamnya datang. [sighs] Setengah tahun juga. [pause]",
+    "[warmly] Jadi, kalau hidupmu terasa muter di situ-situ aja, nggak apa-apa.",
+    "[softly] Justru karena Bumi muter terus, kopimu masih di meja. [short pause]",
+    "[playful] Kamu pilih siang terus, atau malam terus? [excited] Tulis di komentar!"
+  ],
+  "youtube": {
+    "judul": "Kalau Bumi Tiba-Tiba Berhenti Berputar, Kopimu ke Mana?",
+    "deskripsi": "Siang setengah tahun kedengarannya enak. Tapi tunggu dulu... Bumi yang ngerem, kamu yang meluncur. Kamu pilih siang terus atau malam terus? Tulis di komentar!",
+    "tagar": ["sains", "bumi", "animasi", "shorts"]
+  },
+  "cek_fakta": [
+    "Kecepatan putar di khatulistiwa: keliling Bumi 40.075 km dibagi 23,93 jam = sekitar 1.670 km/jam. Di Indonesia sekitar 1.650 km/jam, jadi 'seribu enam ratus' aman.",
+    "Bumi berputar ke arah timur, jadi semua yang tidak menempel kuat terus bergerak ke timur saat Bumi berhenti.",
+    "Pesawat penumpang terbang sekitar 900 km/jam, dan kecepatan suara di permukaan sekitar 1.235 km/jam. Keduanya di bawah 1.600 km/jam.",
+    "Tanpa putaran harian, satu siang dan satu malam mengikuti satu putaran mengelilingi Matahari, jadi masing-masing sekitar setengah tahun."
+  ]
+}

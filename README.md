@@ -7,7 +7,14 @@ Satu topik menjadi satu video animasi vertikal 1080 x 1920, siap diunggah ke You
 3. Claude menulis kode animasi yang mengikuti waktu tiap kata. Kode dijalankan, kesalahannya dikirim balik untuk diperbaiki, lalu Claude melihat contoh gambarnya dan merevisi sekali lagi.
 4. Chrome dan ffmpeg merekamnya menjadi MP4, lengkap dengan takarir, musik, dan efek suara.
 
-## Menjalankan di GitHub (cukup dari HP)
+## Jalur tanpa saldo API Claude (dipakai sekarang)
+
+1. Tugas terjadwal di Claude mengikuti `TUGAS.md`: menulis naskah dan animasi, lalu menaruhnya di `antrean/`.
+2. Workflow **Rekam antrean** berjalan sendiri: membuat suara di ElevenLabs, merekam, lalu menaruh MP4 di halaman **Releases** beserta judul, deskripsi, dan catatan cek fakta.
+
+Yang diperlukan hanya secret `ELEVENLABS_API_KEY`.
+
+## Jalur dengan API Claude
 
 1. Buka **Settings > Secrets and variables > Actions**, tambahkan dua secret: `ANTHROPIC_API_KEY` dan `ELEVENLABS_API_KEY`. Suara bawaannya "Yusuf"; untuk menggantinya, isi variable `ELEVENLABS_VOICE_ID`.
 2. Buka tab **Actions > Buat video > Run workflow**. Isi topik atau kosongkan.

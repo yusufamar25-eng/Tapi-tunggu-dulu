@@ -1,0 +1,62 @@
+name: Rekam antrean
+# Berjalan otomatis saat ada naskah baru di folder antrean. Tidak memakai API Claude.
+on:
+  push:
+    branches: [main]
+    paths: ['antrean/**']
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Nama folder di antrean yang ingin direkam ulang (boleh kosong)
+        required: false
+permissions:
+  contents: write
+concurrency: rekam-antrean
+jobs:
+  rekam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Siapkan ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Pilih naskah
+        id: pilih
+        env:
+          MINTA: ${{ inputs.folder }}
+        run: node lib/pilih-antrean.mjs
+      - name: Buat suara dan rekam
+        id: video
+        if: steps.pilih.outputs.sumber != ''
+        env:
+          SUMBER: ${{ steps.pilih.outputs.sumber }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || 'cqGEXxpA1reiWhAP0cSU' }} # Yusuf
+        run: node buat-video.mjs --antrean "$SUMBER"
+      - name: Terbitkan di Releases
+        if: steps.video.outputs.folder != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HASIL: ${{ steps.video.outputs.folder }}
+        run: |
+          nama=$(basename "$HASIL")
+          cp "$HASIL/video.mp4" "$nama.mp4"
+          gh release create "v-$nama-${{ github.run_number }}" "$nama.mp4" --title "$(node -p "require('./$HASIL/naskah.json').judul")" --notes-file "$HASIL/catatan.md"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: hasil
+          path: hasil/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Simpan riwayat
+        if: steps.video.outputs.folder != ''
+        run: |
+          git config user.name "tapi-tunggu-dulu"
+          git config user.email "actions@users.noreply.github.com"
+          git add riwayat.json
+          git diff --cached --quiet || (git commit -m "Catat video baru" && git pull --rebase && git push)

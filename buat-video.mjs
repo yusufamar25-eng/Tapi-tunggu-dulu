@@ -4,12 +4,13 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 import { tanya, ambil, pemakaian } from './lib/claude.mjs'; import { bicara, bisaDiarahkan } from './lib/elevenlabs.mjs'; import { dariHuruf, dariKata, perkiraan, naskahSuara } from './lib/waktu.mjs'; import { periksa, rekam } from './lib/rekam.mjs'; import { jedaDi, selaraskan } from './lib/selaras.mjs'; import { campur, gabung } from './lib/suara.mjs';
 const AKAR = path.dirname(fileURLToPath(import.meta.url)), baca = f => fs.readFileSync(path.join(AKAR, f), 'utf8'), json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 if (fs.existsSync(path.join(AKAR, '.env'))) process.loadEnvFile(path.join(AKAR, '.env'));
-const { values: o, positionals } = parseArgs({ allowPositionals: true, options: { contoh: { type: 'boolean' }, 'tanpa-suara': { type: 'boolean' }, audio: { type: 'string' }, waktu: { type: 'string' }, lanjut: { type: 'string' }, fps: { type: 'string', default: '30' }, bantuan: { type: 'boolean', short: 'h' } } });
+const { values: o, positionals } = parseArgs({ allowPositionals: true, options: { contoh: { type: 'boolean' }, 'tanpa-suara': { type: 'boolean' }, audio: { type: 'string' }, waktu: { type: 'string' }, lanjut: { type: 'string' }, antrean: { type: 'string' }, fps: { type: 'string', default: '30' }, bantuan: { type: 'boolean', short: 'h' } } });
 if (o.bantuan) { console.log(`Pemakaian:
   node buat-video.mjs "bumi tanpa gravitasi"      buat video lengkap
   node buat-video.mjs                             ambil topik berikutnya dari topik.txt, atau Claude yang memilih
   node buat-video.mjs "topik" --tanpa-suara       pratinjau tanpa memakai kredit ElevenLabs
   node buat-video.mjs --audio a.mp3 --waktu a.json   pakai narasi yang sudah ada
+  node buat-video.mjs --antrean antrean/<folder>  rekam naskah dan animasi yang sudah ada, tanpa API Claude
   node buat-video.mjs --lanjut hasil/<folder>     teruskan proses yang berhenti
   node buat-video.mjs --contoh                    contoh bawaan, tanpa API key`); process.exit(0); }
 const catat = s => console.log(`[${new Date().toTimeString().slice(0, 8)}] ${s}`);
@@ -40,6 +41,7 @@ let kerja, naskah, topik = positionals.join(' ').trim(); const tanggal = new Dat
 const folder = judul => { const d = path.join(AKAR, 'hasil', `${tanggal}-${judul.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50)}`); fs.mkdirSync(d, { recursive: true }); return d; }, ada = n => fs.existsSync(path.join(kerja, n)), simpan = (n, d) => fs.writeFileSync(path.join(kerja, n), typeof d === 'string' || Buffer.isBuffer(d) ? d : JSON.stringify(d, null, 2));
 let bisu = o['tanpa-suara'] || o.contoh;
 if (o.lanjut) { kerja = path.resolve(o.lanjut); if (!ada('naskah.json')) throw Error('Folder itu tidak berisi naskah.json'); }
+else if (o.antrean) { const d = path.resolve(o.antrean); kerja = folder(json(path.join(d, 'naskah.json')).judul); for (const n of ['naskah.json', 'adegan.js']) fs.copyFileSync(path.join(d, n), path.join(kerja, n)); }
 else if (o.contoh) { kerja = folder('contoh bumi tanpa gravitasi'); for (const n of ['naskah.json', 'adegan.js']) fs.copyFileSync(path.join(AKAR, 'contoh', n), path.join(kerja, n)); }
 else if (o.audio) { if (!o.waktu) throw Error('--audio perlu --waktu (berkas JSON waktu kata dari ElevenLabs)'); const w = json(o.waktu), k = dariKata(w); kerja = folder(topik || path.parse(o.audio).name); simpan('naskah.json', { topik: topik || k.kalimat[0], judul: topik || k.kalimat[0].slice(0, 40), musik: 'riang', kalimat: k.kalimat }); fs.copyFileSync(o.audio, path.join(kerja, 'suara.mp3')); simpan('waktu.json', { kata: k.kata }); }
 else { if (!topik && fs.existsSync(path.join(AKAR, 'topik.txt'))) topik = baca('topik.txt').split('\n').map(s => s.trim()).find(s => s && !s.startsWith('#') && !riwayat.some(r => r.pilihan === s)) || ''; catat(topik ? `Topik: ${topik}` : 'Claude memilih topik'); naskah = await naskahBaru(topik); naskah.pilihan = topik || null; kerja = folder(naskah.judul); simpan('naskah.json', naskah); }
@@ -47,10 +49,11 @@ naskah = json(path.join(kerja, 'naskah.json')); catat(`Naskah siap: ${naskah.jud
 
 if (!ada('waktu.json')) { if (bisu) simpan('waktu.json', perkiraan(naskah.kalimat)); else { catat('ElevenLabs membuat suara'); const s = await bicara((bisaDiarahkan ? naskahSuara(naskah.kalimat, naskah.bicara) : naskah.kalimat).join(' ')); simpan('suara.mp3', s.mp3); simpan('waktu.json', s.waktu); } }
 const w = json(path.join(kerja, 'waktu.json')), kasar = w.kata || dariHuruf(w, naskah.kalimat), kata = ada('suara.mp3') ? selaraskan(kasar, jedaDi(path.join(kerja, 'suara.mp3'))).kata : kasar, data = { kalimat: naskah.kalimat, kata, durasi: Math.round((kata.at(-1).e + 1.2) * 30) / 30 };
-if (!ada('adegan.js') || (o.lanjut && (await periksa(kerja, data)).salah.length)) await animasi(kerja, naskah, data);
+if (!ada('adegan.js') || (o.lanjut && process.env.ANTHROPIC_API_KEY && (await periksa(kerja, data)).salah.length)) await animasi(kerja, naskah, data);
 const cek = await periksa(kerja, data); if (cek.salah.length) throw Error(cek.salah.join('\n')); simpan('contoh-gambar.jpg', cek.lembar);
 catat(`Merekam ${data.durasi.toFixed(1)} detik`); const gambar = await rekam(kerja, data, { fps: Number(o.fps), pekerja: Number(process.env.PEKERJA) || 2, kabar: p => catat(`  ${Math.round(p * 100)}%`) });
 catat('Mencampur suara'); const wav = await campur(kerja, { durasi: data.durasi, bunyi: cek.info.bunyi, musik: cek.info.musik.length && cek.info.musik[0].t === 0 ? cek.info.musik : [{ t: 0, nama: naskah.musik || 'riang' }, ...cek.info.musik], narasi: ada('suara.mp3') ? path.join(kerja, 'suara.mp3') : null, benih: naskah.judul });
-const hasil = path.join(kerja, 'video.mp4'); await gabung(gambar, wav, hasil); fs.unlinkSync(gambar); fs.unlinkSync(wav); if (naskah.youtube) simpan('youtube.json', naskah.youtube);
+const hasil = path.join(kerja, 'video.mp4'); await gabung(gambar, wav, hasil); fs.unlinkSync(gambar); fs.unlinkSync(wav); if (naskah.youtube) { const y = naskah.youtube; simpan('youtube.json', y); simpan('catatan.md', `**Judul YouTube**\n\n${y.judul}\n\n**Deskripsi**\n\n${y.deskripsi}\n\n${(y.tagar || []).map(t => '#' + t.replace(/^#/, '')).join(' ')}\n\n**Cek fakta sebelum diunggah**\n\n${(naskah.cek_fakta || []).map(c => '- ' + c).join('\n')}\n`); }
 if (!o.contoh && !riwayat.some(r => r.judul === naskah.judul)) { riwayat.push({ tanggal, topik: naskah.topik, judul: naskah.judul, ...(naskah.pilihan ? { pilihan: naskah.pilihan } : {}) }); fs.writeFileSync(RIWAYAT, JSON.stringify(riwayat, null, 2)); }
 if (pemakaian.keluar) catat(`Token Claude: ${pemakaian.masuk} masuk, ${pemakaian.keluar} keluar`); catat(`Selesai: ${path.relative(process.cwd(), hasil)}`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `folder=${path.relative(process.cwd(), kerja)}\n`);
