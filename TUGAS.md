@@ -1,6 +1,8 @@
-# Tugas harian: satu naskah dan animasi baru
+# Membuat satu video baru
 
-Dikerjakan oleh tugas terjadwal Claude, tanpa API key. GitHub membuat suara dan videonya setelah folder baru masuk ke `antrean/`.
+Dikerjakan Claude atas permintaan pemilik, tanpa API key. GitHub membuat suara dan videonya setelah folder baru masuk ke `antrean/`.
+
+**Naskah harus disetujui pemilik dulu.** Tampilkan `kalimat` di chat, tunggu persetujuan atau perubahan, baru kerjakan animasinya dan push. Tanyakan juga gaya animasinya kalau belum disebut (bawaan: kartun).
 
 1. Baca `prompt/naskah.md`, `prompt/adegan.md`, `panggung/KIT.md`, `riwayat.json`, dan satu adegan terbaru di `antrean/` sebagai contoh mutu.
 2. Pilih topik: baris pertama di `topik.txt` yang belum ada di `riwayat.json` atau `antrean/`. Kalau habis, pilih sendiri. Jangan mengulang topik, lelucon, atau urutan adegan yang sudah ada.
